@@ -2,9 +2,10 @@
 import { createRoot } from 'react-dom/client';
 import URLAnalysisPage from './pages/URLAnalysisPage';
 import MessageAnalysisPage from './pages/MessageAnalysisPage';
+import QRAnalysisPage from './pages/QRAnalysisPage';
 import './index.css';
 
-type ActivePage = 'url' | 'message';
+type ActivePage = 'url' | 'message' | 'qr';
 
 function App() {
   const [activePage, setActivePage] = useState<ActivePage>('url');
@@ -47,16 +48,27 @@ function App() {
             >
               Message Phishing Analysis
             </button>
+
+            <button
+              type="button"
+              onClick={() => setActivePage('qr')}
+              aria-current={activePage === 'qr' ? 'page' : undefined}
+              className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
+                activePage === 'qr'
+                  ? 'bg-blue-600 text-white'
+                  : 'border border-slate-700 text-slate-300 hover:bg-slate-800'
+              }`}
+            >
+              QR Code Scanner
+            </button>
           </nav>
         </div>
       </header>
 
       <section className="mx-auto max-w-7xl px-6 py-8">
-        {activePage === 'url' ? (
-          <URLAnalysisPage />
-        ) : (
-          <MessageAnalysisPage />
-        )}
+        {activePage === 'url' && <URLAnalysisPage />}
+        {activePage === 'message' && <MessageAnalysisPage />}
+        {activePage === 'qr' && <QRAnalysisPage />}
       </section>
     </main>
   );

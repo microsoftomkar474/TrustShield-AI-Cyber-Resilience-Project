@@ -51,6 +51,24 @@ export async function analyseMessage(message: string): Promise<MessageScanRespon
     throw extractError(error, 'Message analysis failed');
   }
 }
+/**
+ * Submit an image or PDF file containing a QR code for security analysis.
+ *
+ * SECURITY: The file is uploaded via multipart/form-data.
+ * Decoded payloads are never executed or fetched by the browser.
+ */
+export async function analyseQR(file: File): Promise<any> {
+  try {
+    const formData = new FormData();
+    formData.append('file', file);
+    const response = await apiClient.post('/scan/qr', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+    return response.data;
+  } catch (error) {
+    throw extractError(error, 'QR analysis failed');
+  }
+}
 
 /**
  * Generate personalized incident response guidance.
@@ -74,7 +92,7 @@ export async function getIncidentGuidance(
  * Generate a structured investigation report.
  */
 export async function generateReport(
-  scanType: 'url' | 'message',
+  scanType: 'url' | 'message' | 'qr',
   scanData: any
 ): Promise<any> {
   try {

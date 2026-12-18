@@ -31,3 +31,12 @@ api_router.include_router(
     prefix="/cyber",
     tags=["Cyber Resilience"]
 )
+# Add to existing import line:
+from .routes import url_scans, message_scans, incident_guidance, reports, qr_scans
+
+# Append at the bottom (after the reports include_router block):
+api_router.include_router(
+    qr_scans.router,
+    prefix="/cyber",
+    tags=["Cyber Resilience"]
+)
